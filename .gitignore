@@ -1,0 +1,7 @@
+echo "node_modules/
+.env
+.env.production
+.env.development
+*.env
+client/dist/
+" > .gitignore
