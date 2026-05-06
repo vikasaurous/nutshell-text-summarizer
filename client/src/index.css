@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Archivo', sans-serif;
+    background-color: #F7F4EF;
+    color: #0A0A0A;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .dark body {
+    background-color: #1A1A1A;
+    color: #F7F4EF;
+  }
+}
+
+@layer components {
+  .neo-card {
+    @apply bg-chalk border-3 border-ink shadow-neo;
+  }
+  .dark .neo-card {
+    @apply bg-dusk-card border-fog shadow-neo-d;
+  }
+
+  .neo-btn-primary {
+    @apply bg-acid text-ink font-display border-3 border-ink shadow-neo-sm
+           transition-all duration-100 ease-in-out
+           hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px]
+           active:shadow-none active:translate-x-[3px] active:translate-y-[3px]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .neo-btn-outline {
+    @apply bg-transparent font-display border-3 border-ink
+           transition-all duration-100 ease-in-out
+           hover:bg-fog active:bg-fog;
+  }
+
+  .neo-input {
+    @apply bg-chalk border-3 border-ink font-sans
+           focus:outline-none focus:ring-0 focus:border-cobalt
+           transition-colors duration-100;
+  }
+  .dark .neo-input {
+    @apply bg-dusk-card border-fog text-cream focus:border-acid;
+  }
+
+  .neo-label {
+    @apply font-mono text-xs font-bold uppercase tracking-widest;
+  }
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #E8E5DF; }
+::-webkit-scrollbar-thumb { background: #0A0A0A; }
+.dark ::-webkit-scrollbar-track { background: #242424; }
+.dark ::-webkit-scrollbar-thumb { background: #F7F4EF; }
+
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 3px 3px 0px #FF2E2E, 0 0 0 0 rgba(255, 46, 46, 0.4); }
+  50%       { box-shadow: 3px 3px 0px #FF2E2E, 0 0 0 8px rgba(255, 46, 46, 0); }
+}
+.mic-active {
+  animation: mic-pulse 1.2s ease-in-out infinite;
+}

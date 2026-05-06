@@ -1,0 +1,12 @@
+/* App-level styles — shared decorative elements */
+
+/* Dot-grid background pattern for light mode */
+.dot-grid {
+  background-image: radial-gradient(circle, #C8C5BF 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .dot-grid {
+  background-image: radial-gradient(circle, #333333 1px, transparent 1px);
+  background-size: 24px 24px;
+}
