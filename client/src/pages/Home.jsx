@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { Copy, Download, FileText, Loader2, Volume2, VolumeX, Zap, CheckCheck } from 'lucide-react';
 
+
 const TYPE_OPTIONS = [
   { value: 'short',    label: 'Short & Snappy',  badge: 'S', color: 'bg-acid' },
   { value: 'detailed', label: 'Full Breakdown',   badge: 'D', color: 'bg-cobalt text-chalk' },
@@ -27,7 +28,7 @@ const Home = () => {
       setLoading(true);
       setError(null);
       const { data } = await axios.post(
-        'http://localhost:5000/api/summarize',
+        'import.meta.env.VITE_API_URL/api/summarize',
         { text, type },
         { headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${user.token}` } }
       );
