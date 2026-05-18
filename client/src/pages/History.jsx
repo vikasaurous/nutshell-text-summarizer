@@ -26,7 +26,7 @@ const History = () => {
   const fetchHistory = async () => {
     try {
       setLoading(true);
-      const { data } = await axios.get('import.meta.env.VITE_API_URL/api/summarize/history', {
+      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/summarize/history`, {
         headers: { Authorization: `Bearer ${user.token}` },
       });
       setHistory(data.data || data);

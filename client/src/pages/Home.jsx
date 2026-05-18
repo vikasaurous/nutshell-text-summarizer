@@ -28,7 +28,7 @@ const Home = () => {
       setLoading(true);
       setError(null);
       const { data } = await axios.post(
-        'import.meta.env.VITE_API_URL/api/summarize',
+        `${import.meta.env.VITE_API_URL}/api/summarize`,
         { text, type },
         { headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${user.token}` } }
       );
