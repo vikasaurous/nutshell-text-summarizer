@@ -18,10 +18,11 @@ const app = express();
 
 // Security and utility middlewares
 app.use(helmet());
+const clientUrl = process.env.CLIENT_URL ? process.env.CLIENT_URL.replace(/\/$/, '') : null;
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:5174',
-  process.env.CLIENT_URL
+  clientUrl
 ].filter(Boolean);
 
 app.use(cors({
