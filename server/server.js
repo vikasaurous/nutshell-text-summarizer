@@ -22,17 +22,12 @@ const clientUrl = process.env.CLIENT_URL ? process.env.CLIENT_URL.replace(/\/$/,
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:5174',
+  'https://nutshell-summarizer.vercel.app',
   clientUrl
 ].filter(Boolean);
 
 app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
+  origin: allowedOrigins,
   credentials: true,
 }));
 app.use(express.json({ limit: '1mb' }));
