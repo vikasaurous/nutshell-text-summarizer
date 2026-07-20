@@ -26,6 +26,8 @@ const summarySchema = mongoose.Schema(
   }
 );
 
+summarySchema.index({ user: 1, createdAt: -1 });
+
 const Summary = mongoose.model('Summary', summarySchema);
 
 export default Summary;

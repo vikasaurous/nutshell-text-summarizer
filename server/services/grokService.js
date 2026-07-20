@@ -14,7 +14,7 @@ export const summarizeText = async (text, type = "default") => {
     if (!text || text.trim().length < 20) {
       throw new Error("Text is too short to summarize");
     }
-    if (text.length > 10000) {
+    if (text.length > 50000) {
       throw new Error("Text too long. Please limit input size.");
     }
 
@@ -35,7 +35,7 @@ export const summarizeText = async (text, type = "default") => {
     }
 
     const response = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
       messages: [{ role: "user", content: prompt }],
       max_tokens: 300,
       temperature: 0.5,
@@ -49,7 +49,18 @@ export const summarizeText = async (text, type = "default") => {
 
     return summaryText;
   } catch (error) {
-    console.error("Groq API Error:", { message: error.message });
-    throw new Error("Failed to generate summary");
+    // Preserve Groq API status codes (401, 403, 429, 500, etc.)
+    // so errorMiddleware returns the correct HTTP status to the client
+    const status = error?.status || error?.statusCode || 500;
+    const message =
+      status === 401 ? "Invalid Groq API key" :
+      status === 403 ? "Groq API access forbidden" :
+      status === 429 ? "Groq API rate limit exceeded — please try again later" :
+      status === 503 ? "Groq model temporarily unavailable — please try again" :
+      "Failed to generate summary";
+    console.error("Groq API Error:", { status, message: error.message });
+    const err = new Error(message);
+    err.statusCode = status;
+    throw err;
   }
 };

@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 
 // Generate JWT
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'secret', {
+  return jwt.sign({ id }, process.env.JWT_SECRET, {
     expiresIn: '30d',
   });
 };
@@ -14,6 +14,22 @@ const generateToken = (id) => {
 export const registerUser = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+      res.status(400);
+      throw new Error('Please provide name, email, and password');
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      res.status(400);
+      throw new Error('Please provide a valid email address');
+    }
+
+    if (password.length < 8) {
+      res.status(400);
+      throw new Error('Password must be at least 8 characters long');
+    }
 
     const userExists = await User.findOne({ email });
 

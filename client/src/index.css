@@ -36,11 +36,7 @@
            disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
-  .neo-btn-outline {
-    @apply bg-transparent font-display border-3 border-ink
-           transition-all duration-100 ease-in-out
-           hover:bg-fog active:bg-fog;
-  }
+
 
   .neo-input {
     @apply bg-chalk border-3 border-ink font-sans
@@ -65,7 +61,4 @@
 @keyframes mic-pulse {
   0%, 100% { box-shadow: 3px 3px 0px #FF2E2E, 0 0 0 0 rgba(255, 46, 46, 0.4); }
   50%       { box-shadow: 3px 3px 0px #FF2E2E, 0 0 0 8px rgba(255, 46, 46, 0); }
-}
-.mic-active {
-  animation: mic-pulse 1.2s ease-in-out infinite;
 }
