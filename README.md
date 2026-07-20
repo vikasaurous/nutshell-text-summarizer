@@ -2,7 +2,7 @@
 
 Nutshell is a modern, full-stack MERN web application that leverages the power of Groq's `gpt-oss-120b` AI model to instantly generate concise, high-quality summaries of long text.
 
-![Nutshell Banner](https://via.placeholder.com/800x400?text=Nutshell+AI+Summarizer)
+![Nutshell Banner](./client/public/banner.png)
 
 ## 🌟 Features
 
